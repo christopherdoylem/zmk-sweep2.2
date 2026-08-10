@@ -144,7 +144,7 @@
             mods = <(MOD_LSFT | MOD_RSFT)>;
         };
 
-        LTL: LTL {
+        ltl: ltl {
             compatible = "zmk,behavior-hold-tap";
             display-name = "LTL";
             #binding-cells = <2>;
