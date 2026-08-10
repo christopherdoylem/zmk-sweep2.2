@@ -75,8 +75,8 @@
 
         // Editing combos -- wanted everywhere except GAMING.
         ctrl_backspace    { timeout-ms = <40>; bindings = <&kp LC(BACKSPACE)>;     key-positions = <POS_R12 POS_R13 POS_R14>; layers = <BASE RAISE NAV>; };
-        combo_escape      { timeout-ms = <40>; bindings = <&kp ESCAPE>;            key-positions = <POS_L1 POS_L2>;           layers = <BASE LOWER RAISE NAV>; };
-        combo_tab         { timeout-ms = <40>; bindings = <&kp TAB>;               key-positions = <POS_L2 POS_L3>;           layers = <BASE LOWER RAISE NAV>; };
+        combo_escape      { timeout-ms = <40>; bindings = <&kp ESCAPE>;            key-positions = <POS_L2 POS_L3>;           layers = <BASE LOWER RAISE NAV>; };
+        combo_tab         { timeout-ms = <40>; bindings = <&kp TAB>;               key-positions = <POS_L3 POS_L4>;           layers = <BASE LOWER RAISE NAV>; };
     };
 
     behaviors {
