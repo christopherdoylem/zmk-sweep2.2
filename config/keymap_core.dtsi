@@ -59,20 +59,24 @@
 / {
     combos {
         compatible = "zmk,combos";
-        // Position numbers never appear here -- only slot names, so these
-        // combos land on the same physical keys on every board.
-        combo_enter       { timeout-ms = <40>; bindings = <&kp RETURN>;          key-positions = <POS_R7 POS_R8 POS_R9>; };
-        combo_colon       { timeout-ms = <40>; bindings = <&kp SEMI>;            key-positions = <POS_R9 POS_R10>; };
-        combo_angle       { timeout-ms = <40>; bindings = <&angle_morph>;        key-positions = <POS_R7 POS_R9>; };
-        left_bracket      { timeout-ms = <40>; bindings = <&kp LEFT_BRACKET>;    key-positions = <POS_R7 POS_R8>; };
-        right_bracket     { timeout-ms = <40>; bindings = <&kp RIGHT_BRACKET>;   key-positions = <POS_R8 POS_R9>; };
-        left_parenthesis  { timeout-ms = <40>; bindings = <&kp LEFT_PARENTHESIS>;  key-positions = <POS_R2 POS_R3>; };
-        right_parenthesis { timeout-ms = <40>; bindings = <&kp RIGHT_PARENTHESIS>; key-positions = <POS_R3 POS_R4>; };
-        left_brace        { timeout-ms = <40>; bindings = <&kp LEFT_BRACE>;      key-positions = <POS_R12 POS_R13>; };
-        right_brace       { timeout-ms = <40>; bindings = <&kp RIGHT_BRACE>;     key-positions = <POS_R13 POS_R14>; };
-        ctrl_backspace    { timeout-ms = <40>; bindings = <&kp LC(BACKSPACE)>;   key-positions = <POS_R12 POS_R13 POS_R14>; };
-        combo_escape      { timeout-ms = <40>; bindings = <&kp ESCAPE>;             key-positions = <POS_L1 POS_L2>; };
-        combo_tab         { timeout-ms = <40>; bindings = <&kp TAB>;                key-positions = <POS_L2 POS_L3>; };
+
+        // Symbol combos -- base layer only. On LOWER these positions are
+        // digits; without the layers property, typing "123" fires
+        // ctrl_backspace.
+        combo_enter       { timeout-ms = <40>; bindings = <&kp RETURN>;            key-positions = <POS_R7 POS_R8 POS_R9>;   layers = <BASE>; };
+        combo_colon       { timeout-ms = <40>; bindings = <&kp SEMI>;              key-positions = <POS_R9 POS_R10>;         layers = <BASE>; };
+        combo_angle       { timeout-ms = <40>; bindings = <&angle_morph>;          key-positions = <POS_R7 POS_R9>;          layers = <BASE>; };
+        left_bracket      { timeout-ms = <40>; bindings = <&kp LEFT_BRACKET>;      key-positions = <POS_R7 POS_R8>;          layers = <BASE>; };
+        right_bracket     { timeout-ms = <40>; bindings = <&kp RIGHT_BRACKET>;     key-positions = <POS_R8 POS_R9>;          layers = <BASE>; };
+        left_parenthesis  { timeout-ms = <40>; bindings = <&kp LEFT_PARENTHESIS>;  key-positions = <POS_R2 POS_R3>;          layers = <BASE>; };
+        right_parenthesis { timeout-ms = <40>; bindings = <&kp RIGHT_PARENTHESIS>; key-positions = <POS_R3 POS_R4>;          layers = <BASE>; };
+        left_brace        { timeout-ms = <40>; bindings = <&kp LEFT_BRACE>;        key-positions = <POS_R12 POS_R13>;        layers = <BASE>; };
+        right_brace       { timeout-ms = <40>; bindings = <&kp RIGHT_BRACE>;       key-positions = <POS_R13 POS_R14>;        layers = <BASE>; };
+
+        // Editing combos -- wanted everywhere except GAMING.
+        ctrl_backspace    { timeout-ms = <40>; bindings = <&kp LC(BACKSPACE)>;     key-positions = <POS_R12 POS_R13 POS_R14>; layers = <BASE RAISE NAV>; };
+        combo_escape      { timeout-ms = <40>; bindings = <&kp ESCAPE>;            key-positions = <POS_L1 POS_L2>;           layers = <BASE LOWER RAISE NAV>; };
+        combo_tab         { timeout-ms = <40>; bindings = <&kp TAB>;               key-positions = <POS_L2 POS_L3>;           layers = <BASE LOWER RAISE NAV>; };
     };
 
     behaviors {
@@ -133,26 +137,21 @@
             mods = <(MOD_LSFT | MOD_RSFT)>;
         };
 
-        // defined for convenience, not currently bound anywhere
-        vim_left: vim_left {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp LEFT>, <&kp N0>;
-            mods = <(MOD_LSFT | MOD_RSFT)>;
-        };
-
-        vim_right: vim_right {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp RIGHT>, <&kp DLLR>;
-            mods = <(MOD_LSFT | MOD_RSFT)>;
-        };
-
         comma_morph: comma_morph {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             bindings = <&kp COMMA>, <&kp DOT>;
             mods = <(MOD_LSFT | MOD_RSFT)>;
+        };
+
+        LTL: LTL {
+            compatible = "zmk,behavior-hold-tap";
+            display-name = "LTL";
+            #binding-cells = <2>;
+            bindings = <&mo>, <&kp>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            flavor = "balanced";
         };
 
 #ifdef HAS_GAMING
@@ -171,15 +170,15 @@
 // Boards that lack a slot drop it; nothing here needs an #ifdef.
 
 #define L_BASE LAYOUT(                                                        \
-    &kp B,       &kp L,        &kp D,        &HML LGUI W,  &kp Z,             \
-    &kp SQT,     &HMR LGUI F,  &kp O,        &kp U,        &kp J,             \
-    &lt RAISE N,   &HML LCTRL R, &HML LALT T,  &lt NAV S,    &kp G,             \
-    &kp Y,       &lt NAV H,    &HMR LALT A,  &HMR LCTRL E, &lt RAISE I,       \
-    &kp Q,       &kp X,        &kp M,        &kp C,        &kp V,             \
-    &kp K,       slashP,       KEY_DOT,      &kp MINUS,    &kp SLASH,         \
-    &mo LOWER,   &kp BSPC,     &kp LSHFT,    HYPEReturn,   MehSpace, &mo RAISE, \
-    XXX,         XXX,          &kp TAB,      &kp ESC,                         \
-    KEY_GAME,    &kp COMMA,    &kp C_MUTE,   &kp C_PP,     &kp LGUI, &kp RGUI)
+    &kp B,       &kp L,            &kp D,        &HML LGUI W,  &kp Z,             \
+    &kp SQT,     &HMR LGUI F,      &kp O,        &kp U,        &kp J,             \
+    &lt RAISE N,   &HML LCTRL R,   &HML LALT T,  &lt NAV S,    &kp G,             \
+    &kp Y,       &lt NAV H,        &HMR LALT A,  &HMR LCTRL E, &lt RAISE I,       \
+    &kp Q,       &kp X,            &kp M,        &kp C,        &kp V,             \
+    &kp K,       slashP,           KEY_DOT,      &kp MINUS,    &kp SLASH,         \
+    &mo LOWER,   &ltl LOWER BSPC,  &kp LSHFT,    HYPEReturn,   MehSpace, &mo RAISE, \
+    XXX,         XXX,              &kp TAB,      &kp ESC,                         \
+    KEY_GAME,    &kp COMMA,        &kp C_MUTE,   &kp C_PP,     &kp LGUI, &kp RGUI)
 
 #define L_LOWER LAYOUT(                                                       \
     ___,         &kp AMPS,     &kp STAR,     ___,          ___,               \
@@ -205,9 +204,9 @@
 
 #define L_NAV LAYOUT(                                                         \
     ___,         &kp LC(TAB),  &kp DEL,      &kp C_MUTE,   &kp PG_UP,         \
-    &kp PG_DN,   &kp LC(C),    &kp UP,       &kp LC(V),    ___,               \
+    &kp PG_DN,   &kp LC(C),    ___,          &kp LC(V),    ___,               \
     &kp ESC,     &kp TAB,      ___,          &kp C_VOL_UP, ___,               \
-    &kp LEFT,    &kp DOWN,     &kp UP,       &kp RIGHT,     &kp LC(EQUAL),     \
+    &kp LEFT,    &kp DOWN,     &kp UP,       &kp RIGHT,    &kp LC(EQUAL),     \
     ___,         ___,          ___,          &kp C_VOL_DN, ___,               \
     ___,         ___,          &kp CAPS,     ___,          &kp LC(MINUS),     \
     ___,         ___,          ___,          ___,          ___,      ___,     \
