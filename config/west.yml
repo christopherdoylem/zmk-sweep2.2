@@ -2,10 +2,18 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: cormoran
+      url-base: https://github.com/cormoran
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: v0.3
+      # Pinned so a ZMK update can't change or break the build unannounced.
+      # 2026-12-06 main (same as the totem). To update: change it, rebuild, re-test.
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
       import: app/west.yml
+    # Mac/Linux mode follows the Bluetooth slot. Pinned: reviewed at this commit.
+    - name: zmk-feature-default-layer
+      remote: cormoran
+      revision: 92728246f80d327709839b2dbf5cf11880ff87e1
   self:
     path: config
